@@ -15,7 +15,7 @@ def test_direct_project_articles_have_source_demo_and_code_links(client):
     """Final submission links lead to separate articles, including group evidence."""
     hub = client.get("/projects")
     assert hub.status_code == 200
-    for slug in ("portfolio", "sql-assistant", "lecture-to-learning"):
+    for slug in ("portfolio", "northline", "sql-assistant", "lecture-to-learning"):
         assert f'href="/projects/{slug}"' in hub.text
         article = client.get(f"/projects/{slug}")
         assert article.status_code == 200

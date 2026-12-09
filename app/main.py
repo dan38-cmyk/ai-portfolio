@@ -115,6 +115,7 @@ def create_app(settings=None):
         articles = {
             "portfolio": "project_portfolio.html",
             "sql-assistant": "project_sql.html",
+            "northline": "project_northline.html",
             "lecture-to-learning": "project_group.html",
         }
         if slug not in articles:

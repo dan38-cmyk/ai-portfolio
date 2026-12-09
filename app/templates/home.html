@@ -34,7 +34,7 @@
 {% for job in portfolio.experience %}<article class="experience-entry"><p class="job-dates">{{ job.dates }}</p><h3>{{ job.role }}</h3><p class="job-company">{{ job.company }} <span>· {{ job.location }}</span></p><ul>{% for highlight in job.highlights %}<li>{{ highlight }}</li>{% endfor %}</ul></article>{% endfor %}
 </section>
 <section id="skills" class="portfolio-card" aria-labelledby="skills-title"><span class="card-number">03 / Capabilities</span><h2 id="skills-title">Skills &amp; experience</h2><p class="skills-intro">I combine hands-on operations leadership with technical skills developed through coursework and AI-assisted projects.</p><div class="skills-grid">
-<article class="skill-item"><p class="skill-label">AI APPLICATIONS</p><h3>Retrieval &amp; grounded answers</h3><p>AI-assisted projects using keyword-based retrieval-augmented generation (RAG), the Groq API, source citations and evidence review.</p><a href="/projects/sql-assistant">Explore the SQL assistant <span aria-hidden="true">&rarr;</span></a></article>
+<article class="skill-item"><p class="skill-label">AI APPLICATIONS</p><h3>Retrieval &amp; grounded answers</h3><p>AI-assisted projects using semantic embeddings, retrieval-augmented generation (RAG), the Groq API and source evidence.</p><a href="/projects/northline">Explore the company assistant <span aria-hidden="true">&rarr;</span></a></article>
 <article class="skill-item"><p class="skill-label">SOFTWARE &amp; DATA</p><h3>Web apps &amp; integration</h3><p>Coursework and projects using Python, FastAPI, JavaScript, HTML, CSS, SQL and SQLite; experience with APIs, account flows and role-based access in class projects.</p><a href="/projects/portfolio">Explore the portfolio project <span aria-hidden="true">&rarr;</span></a></article>
 <article class="skill-item"><p class="skill-label">QUALITY &amp; DELIVERY</p><h3>Testing &amp; problem-solving</h3><p>Git and GitHub, automated and browser checks, responsive interfaces and review of source evidence in course projects. Deployed and checked a SQL learning demo with AI assistance.</p></article>
 <article class="skill-item"><p class="skill-label">OPERATIONS &amp; PEOPLE</p><h3>Leadership &amp; process improvement</h3><p>Team coaching, workforce planning, cross-department coordination and staff training; Excel dashboards, Fishbowl inventory and data accuracy improvements.</p></article>
@@ -43,12 +43,12 @@
 <h2 id="projects-title">Projects</h2>
 <p><a class="text-link" href="/projects">Project articles, working demos and evidence</a></p>
 <article id="individual-case-study">
-<h3>Individual project: SQL learning assistant</h3>
-<p><a href="/projects/sql-assistant">Read the full SQL assistant article</a></p>
-<p>I chose a learning assistant for beginners studying SQL. The current app imports a PostgreSQL tutorial into SQLite, retrieves passages using keyword overlap, and can generate an answer with citations. The current source covers PostgreSQL aggregates; pandas coverage and vector retrieval are future work.</p>
-<p>AI helped implement and check the app. I selected the topic, configured API access, ran a local check, deployed the service, and checked a hosted answer. See the research and evidence for the limits of those checks.</p>
-<a class="text-link" href="http://159.223.105.162/">Open the hosted app</a> |
-<a class="text-link" href="https://github.com/dan38-cmyk/RAG-Research">Research, code, and evidence</a>
+<h3>Individual project: Northline company assistant</h3>
+<p><a href="/projects/northline">Read the Northline case study</a></p>
+<p>A fictional company assistant uses local vector embeddings and Groq to answer questions about sales and inventory. Role-aware retrieval protects employee performance, and a data dashboard makes the underlying numbers easy to check.</p>
+<p>AI helped implement and test the app; I chose the business scenario, questions and access levels. A public Northline demo and peer review are still pending.</p>
+<a class="text-link" href="https://github.com/dan38-cmyk/rag-company">Northline code and evaluation</a> |
+<a class="text-link" href="http://159.223.105.162/">Earlier SQL assistant demo</a>
 </article>
 <article id="group-case-study">
 <h3>Group project: Lecture to Learning</h3>

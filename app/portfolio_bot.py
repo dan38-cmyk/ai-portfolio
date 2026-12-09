@@ -70,6 +70,7 @@ def import_source():
         "projects.html",
         "project_portfolio.html",
         "project_sql.html",
+        "project_northline.html",
         "project_group.html",
     ):
         path = Path(__file__).parent / "templates" / name
