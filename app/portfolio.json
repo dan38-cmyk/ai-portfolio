@@ -1,0 +1,363 @@
+{
+  "audit_date": "November 6, 2026",
+  "in_progress_term": "Fall 2026",
+  "courses": {
+    "in_progress": [
+      {
+        "code": "IS 117",
+        "title": "Intro to Website Development"
+      },
+      {
+        "code": "IS 247",
+        "title": "Designing the User Experience"
+      },
+      {
+        "code": "IS 265",
+        "title": "Intro to Information Systems"
+      },
+      {
+        "code": "IS 373",
+        "title": "Content Management Systems"
+      },
+      {
+        "code": "IT 490",
+        "title": "Systems Integration"
+      },
+      {
+        "code": "YWCC 307",
+        "title": "Professional Development in Computing"
+      }
+    ],
+    "completed": [
+      {
+        "code": "IT 491",
+        "title": "Information Technology Capstone"
+      },
+      {
+        "code": "IT 420",
+        "title": "Computer Systems and Networks"
+      },
+      {
+        "code": "IT 340",
+        "title": "Introduction to System Administration"
+      },
+      {
+        "code": "IS 331",
+        "title": "Database Design, Management & Applications"
+      },
+      {
+        "code": "IT 202",
+        "title": "Internet Applications"
+      },
+      {
+        "code": "IT 201",
+        "title": "Information Design Techniques"
+      },
+      {
+        "code": "IT 310",
+        "title": "E-Commerce Technology"
+      },
+      {
+        "code": "IT 220",
+        "title": "Wireless Networks"
+      },
+      {
+        "code": "IS 350",
+        "title": "Computers, Society and Ethics"
+      },
+      {
+        "code": "YWCC 207",
+        "title": "Computing & Effective Communication"
+      },
+      {
+        "code": "HRM 301",
+        "title": "Organizational Behavior"
+      },
+      {
+        "code": "COM 312",
+        "title": "Oral Presentation"
+      },
+      {
+        "code": "PHIL 334",
+        "title": "Engineering Ethics"
+      },
+      {
+        "code": "HSS 404",
+        "title": "HSS Senior Seminar"
+      },
+      {
+        "code": "MATH 138",
+        "title": "General Calculus I"
+      },
+      {
+        "code": "MATH 105",
+        "title": "Elementary Probability & Statistics"
+      },
+      {
+        "code": "PHYS 203",
+        "title": "The Earth in Space"
+      }
+    ],
+    "bergen": [
+      {
+        "code": "INF103",
+        "title": "Intro to Programming (Python)"
+      },
+      {
+        "code": "CIS265",
+        "title": "Advanced Programming Concepts"
+      },
+      {
+        "code": "INF101",
+        "title": "Introduction to Information Technology"
+      },
+      {
+        "code": "INF160",
+        "title": "Networking Technology"
+      },
+      {
+        "code": "CIS277",
+        "title": "Data Structures & Algorithms"
+      },
+      {
+        "code": "INF208",
+        "title": "Systems Analysis & Design"
+      },
+      {
+        "code": "CIS165",
+        "title": "Fundamentals of Programming"
+      },
+      {
+        "code": "CIS288",
+        "title": "Discrete Mathematics"
+      },
+      {
+        "code": "INF236",
+        "title": "Java Programming"
+      },
+      {
+        "code": "WRT101",
+        "title": "English Composition I"
+      },
+      {
+        "code": "WRT201",
+        "title": "English Composition II"
+      },
+      {
+        "code": "HIS101",
+        "title": "Western Civilization to the Reformation"
+      },
+      {
+        "code": "ECO101",
+        "title": "Macroeconomics"
+      },
+      {
+        "code": "PHY114",
+        "title": "Meteorology"
+      },
+      {
+        "code": "COM100",
+        "title": "Speech Communication"
+      },
+      {
+        "code": "LAN113",
+        "title": "Spanish I"
+      },
+      {
+        "code": "ANT100",
+        "title": "Introduction to Anthropology"
+      },
+      {
+        "code": "ART101",
+        "title": "Art Appreciation"
+      },
+      {
+        "code": "PHR101",
+        "title": "Introduction to Philosophy"
+      },
+      {
+        "code": "PHR103",
+        "title": "Basic Logic"
+      },
+      {
+        "code": "PHR100",
+        "title": "Reasoning"
+      },
+      {
+        "code": "MAT160",
+        "title": "Intermediate Algebra"
+      },
+      {
+        "code": "MAT180",
+        "title": "Precalculus: College Algebra & Trigonometry"
+      }
+    ]
+  },
+  "experience": [
+    {
+      "role": "Inventory Specialist",
+      "company": "Ultimate Product Distributors",
+      "location": "Hackensack, NJ",
+      "dates": "Jan 2024 – Present",
+      "highlights": [
+        "Spearheaded transition from paper based to digital inventory using Fishbowl increasing operational efficiency by 8%",
+        "Led training for staff across multiple departments and ensured successful system deployment to successfully launch new inventory system within two weeks",
+        "Reduced inventory discrepancies by 11% through process standardization and data accuracy improvements"
+      ]
+    },
+    {
+      "role": "Area Manager II",
+      "company": "Amazon",
+      "location": "Staten Island, NY",
+      "dates": "Mar 2021 – Nov 2023",
+      "highlights": [
+        "Led a cross functional team of over 500 associates and process assistants across multiple shifts, improving productivity and operational consistency",
+        "Developed a real time defect tracking dashboard in Excel to enable real-time defect tracking, driving down mistakes by 2% WoW",
+        "Facilitated data driven insights and improving key metrics such as but not limited to scan rate, DEA compliance, and safety incidents week-over-week.",
+        "Served as DEA (Delivery Estimated Accuracy) champion, aligning standard work across all shifts to deep dive delivery discrepancy and develop action plans to improve DEA"
+      ]
+    },
+    {
+      "role": "Area Manager I",
+      "company": "Amazon",
+      "location": "Staten Island, NY",
+      "dates": "Aug 2020 – Mar 2021",
+      "highlights": [
+        "Coached and mentored process assistants and associates, resulting in multiple promotions and improved team performance",
+        "Managed cross departmental projects, consistently meeting deadlines and quality standards",
+        "Facilitated between departments and regional sites to share best practices and streamline operations"
+      ]
+    },
+    {
+      "role": "Process Assistant",
+      "company": "Amazon",
+      "location": "Teterboro, NJ",
+      "dates": "Oct 2018 – Aug 2020",
+      "highlights": [
+        "Supported daily department management, including labor planning, workflow allocation, and production goal tracking",
+        "Conducted team huddles, assigned roles, and monitored individual performance metrics, resulting in top metrics for shift corner",
+        "Provided feedback and coaching based on real time operational data"
+      ]
+    }
+  ],
+  "course_terms": [
+    {
+      "term": "Spring 2025",
+      "courses": [
+        {
+          "code": "COM 312",
+          "title": "Oral Presentation"
+        },
+        {
+          "code": "HRM 301",
+          "title": "Organizational Behavior"
+        },
+        {
+          "code": "IS 350",
+          "title": "Computers, Society and Ethics"
+        },
+        {
+          "code": "IT 202",
+          "title": "Internet Applications"
+        },
+        {
+          "code": "IT 310",
+          "title": "E-Commerce Technology"
+        }
+      ]
+    },
+    {
+      "term": "Fall 2025",
+      "courses": [
+        {
+          "code": "IS 331",
+          "title": "Database Design, Management and Applications"
+        },
+        {
+          "code": "IT 201",
+          "title": "Information Design Techniques"
+        },
+        {
+          "code": "IT 340",
+          "title": "Introduction to System Administration"
+        },
+        {
+          "code": "MATH 138",
+          "title": "General Calculus I"
+        },
+        {
+          "code": "PHYS 203",
+          "title": "The Earth in Space"
+        }
+      ]
+    },
+    {
+      "term": "Spring 2026",
+      "courses": [
+        {
+          "code": "IT 220",
+          "title": "Wireless Networks"
+        },
+        {
+          "code": "IT 420",
+          "title": "Computer Systems and Networks"
+        },
+        {
+          "code": "IT 491",
+          "title": "Information Technology Capstone"
+        },
+        {
+          "code": "MATH 105",
+          "title": "Elementary Probability and Statistics"
+        },
+        {
+          "code": "PHIL 334",
+          "title": "Engineering Ethics"
+        },
+        {
+          "code": "YWCC 207",
+          "title": "Computing and Effective Communication"
+        }
+      ]
+    },
+    {
+      "term": "Summer 2026",
+      "courses": [
+        {
+          "code": "HSS 404",
+          "title": "Literature Seminar: Newark Narratives"
+        }
+      ]
+    },
+    {
+      "term": "Fall 2026",
+      "courses": [
+        {
+          "code": "IS 117",
+          "title": "Introduction to Website Development"
+        },
+        {
+          "code": "IS 247",
+          "title": "Designing the User Experience"
+        },
+        {
+          "code": "IS 265",
+          "title": "Introduction to Information Systems"
+        },
+        {
+          "code": "IS 373",
+          "title": "Content Management Systems"
+        },
+        {
+          "code": "IT 490",
+          "title": "Systems Integration"
+        },
+        {
+          "code": "YWCC 307",
+          "title": "Professional Development in Computing"
+        }
+      ]
+    }
+  ],
+  "expected_graduation": "December 2026 (as stated in the IS 117 portfolio)"
+}

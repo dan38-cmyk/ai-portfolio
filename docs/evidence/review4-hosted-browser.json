@@ -1,0 +1,31 @@
+{
+  "checked_at_utc": "2026-12-06T21:04:24.906072+00:00",
+  "actor": "AI read-only hosted browser verification",
+  "checks": [
+    {
+      "check": "/projects hosted article and 390px overflow",
+      "passed": true
+    },
+    {
+      "check": "/projects/portfolio hosted article and 390px overflow",
+      "passed": true
+    },
+    {
+      "check": "/projects/sql-assistant hosted article and 390px overflow",
+      "passed": true
+    },
+    {
+      "check": "/projects/lecture-to-learning hosted article and 390px overflow",
+      "passed": true
+    },
+    {
+      "check": "hosted RAG evidence-only action and source link",
+      "passed": true
+    },
+    {
+      "check": "hosted RAG 390px overflow",
+      "passed": true
+    }
+  ],
+  "limits": "Evidence-only RAG request; no paid generation. This is not a human peer review or class demonstration."
+}

@@ -1,0 +1,20 @@
+{
+  "name": "Daniel Nizami",
+  "audience": "Recruiters and hiring managers for AI engineering and forward-deployed engineering roles",
+  "archetype": "Sage (AI-proposed): learning, evidence and clear explanations",
+  "promise": "I connect the people doing the work with the processes, data and technology that help them do it better.",
+  "headline": "Building practical AI tools with an operations perspective.",
+  "summary": "I'm Daniel Nizami, an operations leader and Information Technology student at NJIT interested in AI engineering and forward-deployed roles. My experience includes tracking delivery accuracy, investigating defects with Excel dashboards, and improving inventory processes. I'm applying my operations background and software projects to build AI tools that help people make better decisions.",
+  "voice": [
+    "Direct",
+    "Professional",
+    "Approachable"
+  ],
+  "design_direction": "IS 117 final portfolio theme: red navigation, light blue-gray background, circular portrait, and white red-bordered cards; adapted for IS 373 functionality.",
+  "palette": {
+    "ink": "#122137",
+    "paper": "#f3f6fb",
+    "accent": "#aa0000",
+    "surface": "#ffffff"
+  }
+}

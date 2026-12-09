@@ -1,0 +1,31 @@
+<!doctype html>
+{% set brand = request.app.state.brand() %}
+{% set features = request.app.state.feature_flags() %}
+{% set current_user = request.app.state.current_user(request) if features.accounts else none %}
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{ brand.summary }}">
+  <title>{% block title %}{{ brand.name }}{% endblock %}</title>
+  <link rel="icon" type="image/svg+xml" href="/static/logo.svg">
+  <link rel="stylesheet" href="/brand.css">
+  <link rel="stylesheet" href="/static/site.css">
+  {% if request.app.state.live_reload %}<script src="/static/live.js" defer></script>{% endif %}
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header wrap">
+    <div class="brand-cluster"><a class="wordmark" href="/" aria-label="{{ brand.name }} home"><img src="/static/logo.svg" alt="" width="36" height="36">{{ brand.name }}</a><div class="social-links" aria-label="Professional profiles"><a href="https://linkedin.com/in/daniel-nizami-3890401b8/" aria-label="Daniel Nizami on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96C2 21.32 2.69 22 3.55 22h16.9c.86 0 1.55-.68 1.55-1.52V3.52C22 2.68 21.31 2 20.45 2zM7.93 19.05H4.96V9.5h2.97v9.55zM6.44 8.2a1.72 1.72 0 1 1 .01-3.44 1.72 1.72 0 0 1-.01 3.44zm12.61 10.85h-2.96v-4.64c0-1.11-.02-2.53-1.55-2.53-1.55 0-1.78 1.2-1.78 2.45v4.72H9.81V9.5h2.83v1.3h.04c.39-.75 1.36-1.55 2.8-1.55 2.99 0 3.55 1.97 3.55 4.53v5.27z"/></svg></a><a href="https://github.com/dan38-cmyk" aria-label="Daniel Nizami on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.76-.24.76-.54v-2.09c-3.11.68-3.77-1.32-3.77-1.32-.51-1.3-1.25-1.64-1.25-1.64-1.02-.7.08-.68.08-.68 1.13.08 1.72 1.16 1.72 1.16 1 1.71 2.62 1.22 3.26.93.1-.72.39-1.22.7-1.5-2.48-.28-5.1-1.24-5.1-5.54 0-1.23.44-2.23 1.15-3.02-.11-.28-.5-1.42.11-2.96 0 0 .94-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.14-1.45 3.07-1.15 3.07-1.15.62 1.54.23 2.68.11 2.96.72.79 1.15 1.79 1.15 3.02 0 4.31-2.62 5.25-5.11 5.53.4.35.76 1.03.76 2.08v3.07c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .8z"/></svg></a></div></div>
+    <nav aria-label="Main navigation">
+      <a href="/">Home</a><a href="/#courses">Courses</a><a href="/#experience">Experience</a><a href="/#skills">Skills</a><a href="/projects">Projects</a><a href="/#contact">Contact</a>
+      {% if features.accounts %}
+        {% if current_user %}<a href="/dashboard">Dashboard</a>{% else %}<a href="/login">Log in</a>{% endif %}
+      {% endif %}
+      {% if features.roles and current_user and current_user.role == "admin" %}<a href="/admin">Admin</a>{% endif %}
+    </nav>
+  </header>
+  <main id="main" class="wrap" tabindex="-1">{% block content %}{% endblock %}</main>
+  <footer class="site-footer wrap"><span>{{ brand.name }}</span><span>Education. Experience. A continuing practice.</span></footer>
+</body>
+</html>

@@ -1,0 +1,30 @@
+{
+  "checked_at_utc": "2026-12-06T21:03:30.616751+00:00",
+  "checks": [
+    {
+      "check": "/projects",
+      "passed": true
+    },
+    {
+      "check": "/projects/portfolio",
+      "passed": true
+    },
+    {
+      "check": "/projects/sql-assistant",
+      "passed": true
+    },
+    {
+      "check": "/projects/lecture-to-learning",
+      "passed": true
+    },
+    {
+      "check": "new RAG interface and health deployed",
+      "passed": true
+    },
+    {
+      "check": "evidence-only retrieval",
+      "passed": true
+    }
+  ],
+  "limits": "No model request or server change. Does not establish human usability or new model-answer correctness."
+}
