@@ -10,11 +10,12 @@ function renderAnswer(value, chunks) {
   const ids = new Map(chunks.map((chunk, index) => [chunk.id, index + 1]));
   const label = document.createElement('strong'); label.className = 'assistant-answer-label'; label.textContent = 'Answer';
   const paragraph = document.createElement('p');
-  for (const part of value.split(/(\[portfolio-\d+\])/g)) {
-    const id = part.slice(1, -1);
-    if (part.startsWith('[') && ids.has(id)) {
-      const link = document.createElement('a'); link.className = 'assistant-citation'; link.href = '#source-' + id; link.textContent = '[' + ids.get(id) + ']'; link.setAttribute('aria-label', 'View source ' + ids.get(id));
-      link.addEventListener('click', () => { const details = evidence.querySelector('details'); if (details) details.open = true; }); paragraph.append(link);
+  for (const part of value.split(/(\[[^\]]+\]|\*\*[^*\n]+\*\*)/g)) {
+    const references = part.startsWith('[') && part.endsWith(']') ? part.slice(1, -1).split(/\s*,\s*/) : [];
+    if (references.length && references.every(id => /^portfolio-\d+$/.test(id))) {
+      if (references.some(id => !ids.has(id))) paragraph.append(document.createTextNode(' [source unavailable]'));
+    } else if (part.startsWith('**') && part.endsWith('**')) {
+      const strong = document.createElement('strong'); strong.textContent = part.slice(2, -2); paragraph.append(strong);
     } else { paragraph.append(document.createTextNode(part)); }
   }
   answer.replaceChildren(label, paragraph); answer.hidden = false;

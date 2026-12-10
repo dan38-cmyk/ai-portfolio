@@ -24,7 +24,8 @@ def test_direct_project_articles_have_source_demo_and_code_links(client):
         assert 'href="/projects"' in article.text
     group = client.get("/projects/lecture-to-learning").text
     assert "https://lecture.megan373lab.xyz/" in group
-    assert "CHECKED-RELEASE.md" in group
+    assert "docs/VECTOR-RAG.md" in group
     assert "synthetic" in group
-    assert "exact" in group
+    assert "vector retrieval" in group.lower()
+    assert "does not guarantee" in group.lower()
     assert client.get("/projects/unknown-article").status_code == 404
