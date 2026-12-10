@@ -10,7 +10,7 @@ Daniel obtained earlier feedback from Megan (GitHub user `mtm5913`), prepared wi
 
 ## Daniel's reported assistant testing
 
-Daniel reports extensive testing reviewed together with a classmate. When he asked the portfolio assistant what courses he currently takes, he reports that it listed all six courses. When he asked the fictional-company assistant who had the least sales, he reports that it answered Bob. The classmate's identity for these tests, the exact output text, and any problem, change or repeated question were not supplied. These reports are not an independently recorded transcript or evidence of a group lecture-system retrieval benchmark. The portfolio data lists six Fall 2026 courses. An AI sum of the current local company data gives Bob Miller 194 units, Maya Chen 240, and Jordan Lee 203 across the recorded sales rows, consistent with Bob having the fewest total units in that dataset.
+Daniel reports extensive testing reviewed together with Megan. When he asked the portfolio assistant what courses he currently takes, he reports that it listed all six courses. When he asked the fictional-company assistant who had the least sales, he reports that it answered Bob. The exact output text and any problem, change or repeated question were not supplied. These reports are not an independently recorded transcript or evidence of a group lecture-system retrieval benchmark. The portfolio data lists six Fall 2026 courses. An AI sum of the current local company data gives Bob Miller 194 units, Maya Chen 240, and Jordan Lee 203 across the recorded sales rows, consistent with Bob having the fewest total units in that dataset.
 
 ## Reported group peer feedback
 
