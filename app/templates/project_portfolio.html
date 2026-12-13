@@ -1,14 +1,19 @@
 {% extends "project_base.html" %}
 {% block title %}Portfolio case study · Daniel Nizami{% endblock %}
 {% block article %}
-<p class="eyebrow">Portfolio + career research</p><h1>Making relevant experience easy to find.</h1>
-<p class="lede">A portfolio for recruiters and hiring managers assessing an early-career data analyst candidate with an operations background.</p>
-<div class="article-links"><a class="button" href="/">Explore the portfolio</a><a href="https://github.com/dan38-cmyk/ai-portfolio">Application code</a><a href="https://dan38-cmyk.github.io/Career-Research/">Career research</a></div>
-<h2>The reader and the evidence</h2><p>I chose using data to improve business decisions as my career direction. The <a href="https://pru.wd5.myworkdayjobs.com/en-US/careers/job/Newark-NJ-USA/PGIM-Real-Estate---Analyst-Associate--Data-Analytics---Governance_R-125266-2">PGIM Data Analytics &amp; Governance posting</a> emphasizes data quality, reporting, validation and business collaboration. I compared that direction with software development using <a href="https://jobs.citi.com/job/new-york/python-developer-officer/287/103168822352">Citi’s Python Developer posting</a> and <a href="https://careers.l3harris.com/en/job/clifton/associate-software-engineering/4832/100443672240">L3Harris’s Software Engineering posting</a>. Postings can change or close; the research record preserves the reviewed responsibilities.</p>
-<h2>A decision tied to the reader</h2><p>I adopted an evidence-first layout: experience and practical work support the career statement rather than relying on a list of tools. At Amazon, I tracked Delivery Estimated Accuracy, served as my building’s DEA champion and helped improve quality metrics including Perfect Scan Rate and staging accuracy. My résumé describes Excel defect tracking and operational-data coaching. These examples support my interest in data quality; they do not establish formal data-governance or Power BI proficiency.</p>
-<p>The 8% efficiency and 11% discrepancy results on the homepage relate to my inventory work at Ultimate Product Distributors. They are not attributed to the Amazon metrics. My bachelor’s degree remains in progress.</p>
-<h2>What is implemented</h2><p>The FastAPI portfolio presents coursework, work history, skills and project articles. Member accounts and server-enforced roles were completed during Studio. The project hub now links directly to separate case studies so a reviewer can reach the work, code and limitations without scanning the full homepage.</p>
-<h2>My contribution and assistance</h2><p>I supplied the employer links, posting text, résumé/course material and experience explanations, selected the data analyst direction, and reviewed the presentation. AI helped draft copy, design and implement the site and run the automated checks. The <a href="https://github.com/dan38-cmyk/my-app-studio/blob/review4-ready/LEARNING.md">contribution record</a> distinguishes my reports from AI checks.</p>
-<h2>Checks and review status</h2><p>The earlier release record includes local contracts and browser checks plus hosted link checks. Current article/navigation checks and their exact results are recorded in <a href="https://github.com/dan38-cmyk/my-app-studio/blob/review4-ready/docs/review-ready.md">review readiness</a>. New article preparation is an AI-assisted improvement; it is not claimed as a completed peer-driven fix.</p>
-<p><strong>Review:</strong> I tested the portfolio with Megan. I asked the assistant which courses I currently take and observed it list all six. The current project hub links the portfolio, Northline and group case studies. AI helped implement and check the updates; a specific issue and Megan's retry of that issue have not been recorded.</p>
+<p class="eyebrow">FastAPI · Groq · SQLite</p><h1>The assistant behind this portfolio</h1>
+<p class="lede">I wanted visitors to be able to ask a question about my work and check the passages behind the answer.</p>
+<div class="article-links"><a class="button" href="/#assistant">Ask the assistant</a><a href="https://github.com/dan38-cmyk/ai-portfolio">Application code</a></div>
+{% from "flow.html" import flow %}
+{{ flow([
+  ('Ask', 'Public question', 'The assistant handles common contact requests locally and directs visitors to LinkedIn.'),
+  ('Retrieve', 'Keyword search', 'A local SQLite index ranks selected public portfolio passages by shared terms.'),
+  ('Generate', 'Groq', 'For a supported question, the assistant sends the question and up to four matching passages to Groq.'),
+  ('Check', 'Citations', 'The site checks citation IDs against the retrieved passages. Visitors can follow numbered links to inspect the evidence themselves.')
+], 'How the portfolio assistant works') }}
+
+<h2>Public questions and private accounts</h2><p>The assistant uses a defined set of public pages and professional facts. Account and admin records stay outside its search index. Recruiters can request a resume through LinkedIn.</p>
+<h2>Testing permissions</h2><p>I tested access to both the admin page and the API during an active session. The member initially had no access. After promotion, the same account could use both. Demotion removed access on the very next request.</p>
+<h2>My decisions and implementation</h2><p>I provided the work examples, selected the audience and reviewed the site. AI assisted with implementation, writing and automated checks. I tested the portfolio with a peer and checked that the assistant listed all six courses I was taking at the time.</p>
+<h2>Where it can fall short</h2><p>Keyword matching can miss paraphrases. A citation shows where to check a claim. It cannot guarantee that the model interpreted a passage correctly.</p>
 {% endblock %}

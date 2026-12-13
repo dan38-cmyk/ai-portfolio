@@ -1,0 +1,18 @@
+{% extends "project_base.html" %}
+{% block title %}Full-Stack Task Manager · Daniel Nizami{% endblock %}
+{% block article %}
+<p class="eyebrow">Software delivery · Personal project</p><h1>Full-Stack Task Manager</h1>
+<p class="lede">A task update travels from a React screen to a FastAPI endpoint. I wanted to catch API and frontend errors before publishing either service.</p>
+<h2>My role</h2><p>I built the React frontend and FastAPI REST API, validated input with Pydantic, packaged both services with Docker Compose and configured GitHub Actions.</p>
+{% from "flow.html" import flow %}
+{{ flow([
+  ('Edit', 'React', 'Users create, update and delete tasks through the frontend.'),
+  ('Validate', 'FastAPI', 'Pydantic validates API input before the app updates the dictionary by task ID.'),
+  ('Test', 'GitHub Actions', 'The workflow runs five pytest checks and lints the frontend.'),
+  ('Package', 'Docker', 'Both services run with Docker Compose. Image publishing on main depends on passing the checks.')
+], 'From task edit to release') }}
+
+<h2>Checking both sides of a task app</h2><p>The API looks up tasks by unique ID in a Python dictionary. This makes updates and deletion simple. An in-memory store also means that tasks disappear when the process restarts.</p>
+<h2>What I checked</h2><p>The delivery workflow requires five pytest checks and frontend linting before publishing images from the main branch. These checks cover the build workflow. They leave persistence across restarts untested.</p>
+<h2>What I’d test next</h2><p>I’d add database-backed storage and an integration test that creates a task, restarts the API and retrieves the same task by ID.</p>
+{% endblock %}

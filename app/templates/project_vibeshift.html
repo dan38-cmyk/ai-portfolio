@@ -1,0 +1,18 @@
+{% extends "project_base.html" %}
+{% block title %}VibeShift · Daniel Nizami{% endblock %}
+{% block article %}
+<p class="eyebrow">Distributed systems · Five-person team</p><h1>VibeShift</h1>
+<p class="lede">What happens to a playlist app when one machine loses its database and message broker? Our team tested whether users could still register and log in.</p>
+<h2>My role</h2><p>I led clustering and recovery for VibeShift. I built a round-robin gateway in Node.js, a Python service that checked five Ubuntu virtual machines every 10 seconds, cluster audits and tools to migrate RabbitMQ queues.</p>
+{% from "flow.html" import flow %}
+{{ flow([
+  ('Route', 'Node.js gateway', 'A round-robin gateway distributes incoming requests across instances.'),
+  ('Check', 'Five Ubuntu VMs', 'Every 10 seconds the Python service checks the machines and counts healthy service instances.'),
+  ('Recover', 'Restart decision', 'When capacity drops below the required count, the recovery service attempts a restart.'),
+  ('Verify', 'User journeys', 'During a simulated outage on one machine, our team tried registration and login. Both succeeded.')
+], 'Outage test walkthrough') }}
+
+<h2>Keeping sign-in available during an outage</h2><p>I separated request routing from service recovery. The gateway distributed requests, while the Python service checked the number of healthy instances and restarted services when that count fell below the required level.</p>
+<h2>What we checked</h2><p>With MySQL and RabbitMQ offline on one machine, our team verified that registration and login still worked. This test covered those two user journeys. It left recovery time and playlist availability unmeasured.</p>
+<h2>What I’d test next</h2><p>I’d record the time between a failure and a healthy restart and track failed requests throughout the test.</p>
+{% endblock %}

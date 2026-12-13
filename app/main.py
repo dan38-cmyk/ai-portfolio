@@ -113,6 +113,9 @@ def create_app(settings=None):
     @application.get("/projects/{slug}", include_in_schema=False)
     def project_article(request: Request, slug: str):
         articles = {
+            "vibeshift": "project_vibeshift.html",
+            "safety-locator": "project_safety_locator.html",
+            "task-manager": "project_task_manager.html",
             "portfolio": "project_portfolio.html",
             "sql-assistant": "project_sql.html",
             "northline": "project_northline.html",

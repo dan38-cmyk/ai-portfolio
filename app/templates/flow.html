@@ -1,0 +1,14 @@
+{% macro flow(steps, heading="How it works") %}
+<section class="flow" aria-label="{{ heading }}">
+  <h2>{{ heading }}</h2>
+  <p>Select a step to see the details.</p>
+  <div class="steps">
+    {% for verb, name, note in steps %}
+    <details name="case-step" {% if loop.first %}open{% endif %}>
+      <summary><span>0{{ loop.index }} · {{ verb }}</span><strong>{{ name }}</strong></summary>
+      <div>{{ note }}</div>
+    </details>
+    {% endfor %}
+  </div>
+</section>
+{% endmacro %}

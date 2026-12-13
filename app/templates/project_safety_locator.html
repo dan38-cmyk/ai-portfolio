@@ -1,0 +1,17 @@
+{% extends "project_base.html" %}
+{% block title %}Safety Locator · Daniel Nizami{% endblock %}
+{% block article %}
+<p class="eyebrow">User research · NJIT capstone</p><h1>Safety Locator</h1>
+<p class="lede">Our mobile safety app had a 60-minute default alert timer. Student testers told us that waiting an hour for an alert felt too long.</p>
+<h2>My role</h2><p>I coordinated peer testing, asked students to try the navigation and safety features, and kept stakeholders informed through progress reports.</p>
+{% from "flow.html" import flow %}
+{{ flow([
+  ('Test', '60 minutes', 'We started with the original one-hour alert setting and asked peers to try the app.'),
+  ('Listen', 'Peer feedback', 'Students wanted the app to issue an alert sooner.'),
+  ('Revise', '10 minutes', 'The team changed the default timer. The next question is how reliably users can complete the flow.')
+], 'From feedback to a new default') }}
+
+<h2>When an hour was too long</h2><p>We treated the default as a product decision that users could help us evaluate. The team shortened the timer to 10 minutes after hearing their feedback.</p>
+<h2>What we checked</h2><p>The documented change was a 50-minute reduction in the default wait. We did not measure emergency response times or real-world safety outcomes.</p>
+<h2>What I’d test next</h2><p>I’d compare accidental alerts and completion rates with both defaults in a supervised usability test.</p>
+{% endblock %}

@@ -2,9 +2,9 @@
   "name": "Daniel Nizami",
   "audience": "Recruiters and hiring managers for AI engineering and forward-deployed engineering roles",
   "archetype": "Sage (AI-proposed): learning, evidence and clear explanations",
-  "promise": "I work on the questions that come up once people start using software. Can they verify an AI answer? What happens if a service fails? Which changes would make the tool more useful?",
-  "headline": "Building practical AI tools with an operations perspective.",
-  "summary": "I’m an NJIT information technology student and former Amazon Area Manager pursuing forward-deployed engineering roles. I’ve deployed a generative AI assistant, built recovery tools for a distributed app and trained teams on new inventory software.",
+  "promise": "Explore the decisions behind each project and the tests that shaped them.",
+  "headline": "I build AI tools that help people check the answers they get.",
+  "summary": "I’m an NJIT information technology student and former Amazon Area Manager pursuing forward-deployed engineering roles. I’ve deployed a Python assistant on DigitalOcean, built recovery tools for a distributed app and trained teams to switch from paper to digital inventory.",
   "voice": [
     "Direct",
     "Professional",
