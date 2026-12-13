@@ -200,9 +200,8 @@
       "location": "Hackensack, NJ",
       "dates": "Jan 2024 – Present",
       "highlights": [
-        "Spearheaded transition from paper based to digital inventory using Fishbowl increasing operational efficiency by 8%",
-        "Led training for staff across multiple departments and ensured successful system deployment to successfully launch new inventory system within two weeks",
-        "Reduced inventory discrepancies by 11% through process standardization and data accuracy improvements"
+        "Replaced paper inventory records with Fishbowl in two weeks and trained staff across departments.",
+        "Improved operational efficiency by 8% and reduced inventory discrepancies by 11% through more consistent procedures and more accurate records."
       ]
     },
     {
@@ -211,10 +210,9 @@
       "location": "Staten Island, NY",
       "dates": "Mar 2021 – Nov 2023",
       "highlights": [
-        "Led a cross functional team of over 500 associates and process assistants across multiple shifts, improving productivity and operational consistency",
-        "Developed a real time defect tracking dashboard in Excel to enable real-time defect tracking, driving down mistakes by 2% WoW",
-        "Facilitated data driven insights and improving key metrics such as but not limited to scan rate, DEA compliance, and safety incidents week-over-week.",
-        "Served as DEA (Delivery Estimated Accuracy) champion, aligning standard work across all shifts to deep dive delivery discrepancy and develop action plans to improve DEA"
+        "Co-managed a shift of 500+ associates and process assistants with two other Area Managers.",
+        "Built an Excel dashboard using Amazon data feeds to track scan rates, delivery accuracy and safety incidents. It helped reduce errors by 2% week over week.",
+        "Led delivery accuracy reviews and standardized how teams investigated discrepancies across shifts."
       ]
     },
     {
@@ -223,9 +221,8 @@
       "location": "Staten Island, NY",
       "dates": "Aug 2020 – Mar 2021",
       "highlights": [
-        "Coached and mentored process assistants and associates, resulting in multiple promotions and improved team performance",
-        "Managed cross departmental projects, consistently meeting deadlines and quality standards",
-        "Facilitated between departments and regional sites to share best practices and streamline operations"
+        "Coached process assistants and associates, helping several earn promotions.",
+        "Delivered cross-department projects on schedule and shared operating procedures with regional teams."
       ]
     },
     {
@@ -234,9 +231,17 @@
       "location": "Teterboro, NJ",
       "dates": "Oct 2018 – Aug 2020",
       "highlights": [
-        "Supported daily department management, including labor planning, workflow allocation, and production goal tracking",
-        "Conducted team huddles, assigned roles, and monitored individual performance metrics, resulting in top metrics for shift corner",
-        "Provided feedback and coaching based on real time operational data"
+        "Planned staffing, assigned work during shift huddles and tracked production goals.",
+        "Used real-time operational data to give associates feedback on their performance."
+      ]
+    },
+    {
+      "role": "Ambassador",
+      "company": "Amazon",
+      "location": "Teterboro, NJ",
+      "dates": "Aug 2017 – Oct 2018",
+      "highlights": [
+        "Trained new associates on operating procedures and safety protocols and mentored peers during peak periods."
       ]
     }
   ],

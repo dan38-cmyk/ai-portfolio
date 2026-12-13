@@ -1,6 +1,7 @@
 """Retrieve public portfolio passages and generate cited answers."""
 
 import datetime
+from html import unescape
 import json
 import os
 from pathlib import Path
@@ -27,6 +28,26 @@ def database():
         "(id TEXT PRIMARY KEY, source_url TEXT NOT NULL, text TEXT NOT NULL)"
     )
     return con
+
+
+def _project_passages(html):
+    """Keep each project name, contribution and result together for citations."""
+    passages = []
+    articles = re.findall(r"<article\b[^>]*>(.*?)</article>", html, re.S)
+    titles = []
+    for article in articles:
+        title = re.search(r"<h2>(.*?)</h2>", article)
+        if title:
+            titles.append(unescape(title[1]))
+        content = re.sub(r"<a\b[^>]*>.*?</a>", "", article, flags=re.S)
+        passages.append(" ".join(unescape(re.sub(r"<[^>]+>", " ", content)).split()))
+    if titles:
+        passages.append(
+            "Projects Daniel Nizami built or contributed to include "
+            + ", ".join(titles)
+            + "."
+        )
+    return passages
 
 
 def import_source():
@@ -78,6 +99,9 @@ def import_source():
             continue
         html = path.read_text(encoding="utf-8")
         html = re.sub(r"{[%{].*?[%}]}", " ", html, flags=re.S)
+        if name == "projects.html":
+            passages.extend(_project_passages(html))
+            continue
         for paragraph in re.findall(
             r"<(?:p|li|h[1-3])\b[^>]*>(.*?)</(?:p|li|h[1-3])>", html, flags=re.S | re.I
         ):
@@ -111,7 +135,24 @@ def retrieve(question):
         "a",
         "to",
         "is",
+        "what",
+        "which",
+        "did",
+        "does",
+        "has",
+        "he",
+        "his",
+        "at",
+        "on",
+        "in",
+        "of",
+        "and",
+        "for",
+        "about",
+        "with",
     }
+    if len(words) > 1:
+        words.discard("daniel")
     con = database()
     rows = con.execute("SELECT * FROM chunks").fetchall()
     sources = [
