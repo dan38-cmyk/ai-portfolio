@@ -62,6 +62,10 @@ form.addEventListener('submit', async event => {
   answer.hidden = false; answer.textContent = 'Searching my portfolio...'; evidence.replaceChildren(); button.disabled = true;
   try {
     const response = await fetch('/api/portfolio-question', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:input.value})});
+    if (response.status === 429) {
+      answer.textContent = 'Please wait five minutes before asking another question.';
+      return;
+    }
     const result = await response.json();
     const generated = result.status === 'generated' && !!result.answer;
     if (result.status === 'contact') {

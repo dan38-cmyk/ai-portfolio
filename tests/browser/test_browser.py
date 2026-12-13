@@ -94,9 +94,11 @@ def test_article_navigation_and_narrow_layout(page, server):
     expect(page.get_by_role("heading", level=1)).to_have_text(
         "Ask a question. Inspect the evidence."
     )
-    expect(
-        page.get_by_role("link", name="Try the hosted SQL assistant")
-    ).to_have_attribute("href", "http://159.223.105.162/")
+    expect(page.get_by_role("link", name="View a saved SQL answer")).to_have_attribute(
+        "href",
+        "https://github.com/dan38-cmyk/RAG-Research/"
+        "blob/main/evidence/hosted-check-1.json",
+    )
     page.set_viewport_size({"width": 390, "height": 844})
     for path in (
         "/projects",

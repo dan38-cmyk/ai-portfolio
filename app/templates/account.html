@@ -15,6 +15,6 @@
 <p id="password-help" class="muted">{{ 'Use 15–128 characters. A long, unique passphrase works well.' if action == 'signup' else 'Enter the password you chose for this local account.' }}</p>
 <button class="button" type="submit">{{ 'Create account' if action == 'signup' else 'Log in' }}</button>
 </form>
-<p>{% if action == 'signup' %}Already have an account? <a href="/login">Log in</a>.{% else %}New here? <a href="/signup">Create an account</a>.{% endif %}</p>
+<p>{% if action == 'signup' %}Already have an account? <a href="/login">Log in</a>.{% elif request.app.state.settings.mode != 'production' %}New here? <a href="/signup">Create an account</a>.{% endif %}</p>
 </section>
 {% endblock %}

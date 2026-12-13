@@ -226,6 +226,12 @@ def _consume_buckets(
                  LIMIT -1 OFFSET 10000)""")
 
 
+def limit_questions(request: Request) -> None:
+    """Reuse the bounded five-minute throttle for the public assistant."""
+    client = request.client.host if request.client else "unknown"
+    _consume_buckets(request, ((f"question-ip:{client}", 6),), "question")
+
+
 def limit_signup(request: Request) -> None:
     """Bound public account creation before spending time and memory on Argon2."""
     client = request.client.host if request.client else "unknown"
