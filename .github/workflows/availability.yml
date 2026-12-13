@@ -1,0 +1,26 @@
+name: Public site availability
+on:
+  schedule:
+    - cron: '8,23,38,53 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/availability.yml']
+permissions: {}
+jobs:
+  website:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Verify public pages without consuming AI requests
+        shell: bash
+        run: |
+          set -eu
+          check_page() {
+            curl -fsS --proto '=https' --max-time 12 --retry 2 --retry-all-errors --retry-delay 4 "https://dan38.duckdns.org$1" -o "$RUNNER_TEMP/page"
+            grep -Fqi "$2" "$RUNNER_TEMP/page"
+          }
+          check_page / "Daniel Nizami"
+          check_page /health '"status":"ok"'
+          check_page /northline/ "Northline"
