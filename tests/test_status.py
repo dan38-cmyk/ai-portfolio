@@ -12,12 +12,14 @@ def test_no_unobserved_uptime(client, monkeypatch, tmp_path):
     report = availability.summary(readings, 201)
     assert report["services"][1]["rate"] == "50.00%"
     assert availability.summary(readings, 1500)["state"] == "Checks overdue"
-    assert "Running a public AI portfolio" in client.get("/projects/operations").text
+    assert "/projects/operations" not in client.get("/status").text
 
 
 def test_course_updates(client, monkeypatch, tmp_path):
-    """Keep all ten project descriptions, without duplicate hero links."""
+    """Keep school project descriptions, without duplicate hero links."""
     page = client.get("/").text
+    assert "ESP32" not in page
+    assert "Projects from 13 NJIT courses" in page
     hero = page.split('class="hero"', 1)[1].split("</section>", 1)[0]
     assert "<a " not in hero
     for title in (
@@ -30,7 +32,10 @@ def test_course_updates(client, monkeypatch, tmp_path):
         "Internet voting debate",
         "NVIDIA social media analysis",
         "Portfolio wireframes",
-        "Packet Tracer labs",
+        "Packet Tracer and Wireshark",
+        "Wireless design for four offices",
+        "Restaurant allergy research",
+        "Ownership and access in emerging technology",
     ):
         assert title in page
     monkeypatch.setattr(portfolio_bot, "RUNTIME", tmp_path)

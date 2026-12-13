@@ -12,7 +12,7 @@ def test_resume_requests_go_to_linkedin(client):
     home = client.get("/").text
     assert re.search(r'href="https://linkedin.com/in/[^"]+">Request resume', home)
     assert not re.search(r"mailto:|tel:|\.(?:pdf|docx?)", home, re.I)
-    for slug in ("vibeshift", "task-manager", "safety-locator"):
+    for slug in ("vibeshift", "safety-locator"):
         assert f'href="/projects/{slug}"' in client.get("/projects").text
         article = client.get(f"/projects/{slug}")
         assert article.status_code == 200

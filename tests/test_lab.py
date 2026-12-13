@@ -1,19 +1,18 @@
-"""Engineering lab coverage including origin boundaries."""
+"""Keep the public project collection limited to coursework."""
 
 from app.features import lab
 
 
-def test_lab_pages(client, monkeypatch, tmp_path):
-    """Every navigation link resolves and the external feed can be offline."""
-    monkeypatch.setattr(lab, "CACHE", tmp_path / "missing.json")
+def test_school_projects_only(client):
+    """Retired demonstrations and personal case studies have no public pages."""
+    projects = client.get("/projects").text
+    assert "Personal" not in projects
+    assert "Full-Stack Task Manager" not in projects
+    assert "Running a public AI portfolio" not in projects
+    for url in ("/lab", "/projects/task-manager", "/projects/operations"):
+        assert client.get(url).status_code == 404
     for slug in lab.PAGES:
-        response = client.get("/lab/" + slug)
-        assert response.status_code == 200
-        assert 'aria-current="page"' in response.text
-        assert "connect-src 'self'" in response.headers["content-security-policy"]
-    assert client.get("/lab/unknown").status_code == 404
-    assert "Waiting for a public" in client.get("/lab/activity").text
-    assert "Overstated" in client.get("/lab/evaluation").text
+        assert client.get("/lab/" + slug).status_code == 404
 
 
 def test_cache_public_assets_only(client):

@@ -118,17 +118,12 @@ def import_source():
     pages = {
         "home.html": "/#skills",
         "projects.html": "/projects",
-        "lab_inventory.html": "/lab/inventory",
-        "lab_recovery.html": "/lab/recovery",
-        "lab_match.html": "/lab/match",
         "project_portfolio.html": "/projects/portfolio",
         "project_sql.html": "/projects/sql-assistant",
         "project_northline.html": "/projects/northline",
         "project_group.html": "/projects/lecture-to-learning",
-        "project_operations.html": "/projects/operations",
         "project_vibeshift.html": "/projects/vibeshift",
         "project_safety_locator.html": "/projects/safety-locator",
-        "project_task_manager.html": "/projects/task-manager",
     }
     for name, url in pages.items():
         path = Path(__file__).parent / "templates" / name

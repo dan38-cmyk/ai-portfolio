@@ -202,35 +202,10 @@ def _check_role_boundary(page, server, username):
             ).to_be_visible()
 
 
-def test_browser_lab_local_interactions(page, server):
-    """Validate privacy, keyboard access and deterministic scenario changes."""
+def test_browser_school_projects(page, server):
+    """Check the public project list on a small screen."""
     page.set_viewport_size({"width": 390, "height": 850})
-    page.goto(server.url + "/lab/match")
-    page.wait_for_load_state("networkidle")
-    calls = []
-    page.on("request", lambda req: calls.append(req.url))
-    page.locator("#description").fill("Private test posting! Python AWS CI/CD Docker")
-    page.locator("#compare").press("Enter")
-    expect(page.locator("#matched")).to_contain_text("AWS")
-    expect(page.locator("#matched")).to_contain_text("Full-Stack Task Manager")
-    assert not calls
-    page.locator("#erase").click()
-    expect(page.locator("#description")).to_have_value("")
-    page.locator("#theme").click()
-    mode = page.locator("html").get_attribute("data-theme")
-    page.goto(server.url + "/lab")
-    expect(page.locator("html")).to_have_attribute("data-theme", mode)
-    expect(page.locator("#products tr")).to_have_count(6)
-    original = page.locator("#totals").inner_text()
-    page.locator("#scenario").select_option("1.35")
-    assert page.locator("#totals").inner_text() != original
-    page.locator("#reset").click()
-    assert page.locator("#totals").inner_text() == original
-    page.goto(server.url + "/lab/recovery")
-    page.locator("#fail").click()
-    page.locator("#play").click()
-    for _ in range(14):
-        page.locator("#step").click()
-    expect(page.locator("#events")).to_contain_text("rejoined")
-    expect(page.locator("#pool .Healthy")).to_have_count(5)
-    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.goto(server.url + "/projects")
+    expect(page.locator(".engineering-index article")).to_have_count(6)
+    expect(page.locator(".engineering-index")).not_to_contain_text("Personal")
+    expect(page.locator('a[href="/projects/vibeshift"]')).to_be_visible()

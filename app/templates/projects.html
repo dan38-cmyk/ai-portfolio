@@ -1,8 +1,8 @@
 {% extends "base.html" %}
-{% block title %}Engineering projects · Daniel Nizami{% endblock %}
+{% block title %}NJIT projects · Daniel Nizami{% endblock %}
 {% block content %}
 <section class="article-hero">
-  <h1>Engineering projects</h1>
+  <h1>NJIT projects</h1>
   <p class="lede">I build and test software for real workflows, from asking questions about inventory to keeping a music app running during an outage.</p>
 </section>
 <div class="project-index engineering-index">
@@ -34,25 +34,12 @@
     <p>Safety Locator testers said an hour was too long to wait for an alert. Based on that user feedback, our team changed the default timer from 60 minutes to 10.</p>
     <a href="/projects/safety-locator">Read the Safety Locator case study</a>
   </article>
-  <article id="task-manager">
-    <p class="eyebrow">Continuous integration · Personal</p>
-    <h2>Full-Stack Task Manager</h2>
-    <p>I built a React task manager with a FastAPI REST API. A Pydantic model validates input, and a Python dictionary maps unique IDs to tasks for updates and deletion.</p>
-    <p>I packaged the task manager with Docker Compose and set up a GitHub Actions CI/CD pipeline. Five pytest checks and frontend linting must pass before the pipeline publishes Docker images from the main branch.</p>
-    <a href="/projects/task-manager">Read the Full-Stack Task Manager case study</a>
-  </article>
   <article id="portfolio-access">
     <p class="eyebrow">Access controls · NJIT</p>
     <h2>Portfolio permissions</h2>
     <p>I tested role-based access to the portfolio’s admin page and API during an active session. I verified that a member was denied access, gained it after promotion and lost it on the next request after demotion.</p>
     <p>This portfolio’s chatbot retrieves public passages by keyword and sends them to Groq. Numbered citations let visitors check the passages behind an answer.</p>
     <a href="/projects/portfolio">Read about the portfolio</a>
-  </article>
-  <article id="operations">
-    <p class="eyebrow">Production engineering · Personal</p>
-    <h2>Running a public AI portfolio</h2>
-    <p>I deployed the portfolio on DigitalOcean, restricted public registration and set up scheduled backups. I used GitHub Actions to check service availability and identify outdated dependencies.</p>
-    <a href="/projects/operations">Read the operations case study</a> · <a href="/status">Service status</a>
   </article>
   <article id="lecture-to-learning">
     <p class="eyebrow">Team project · NJIT</p>

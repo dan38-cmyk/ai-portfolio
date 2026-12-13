@@ -15,7 +15,7 @@ from starlette.middleware.gzip import GZipMiddleware
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from app import branding, database, security, portfolio_bot
-from app.features import accounts, roles, availability, lab
+from app.features import accounts, roles, availability
 from app.settings import Settings
 from studio_tools.live import revision as current_revision
 
@@ -68,7 +68,7 @@ def create_app(settings=None):
         settings.mode == "development" and os.getenv("STUDIO_LIVE_RELOAD", "1") == "1"
     )
     application.include_router(accounts.router)
-    for router in (roles.router, availability.router, lab.router):
+    for router in (roles.router, availability.router):
         application.include_router(router)
     application.state.feature_flags = lambda: {
         "accounts": any(route.path == "/api/me" for route in accounts.router.routes),
@@ -169,9 +169,7 @@ def create_app(settings=None):
         articles = {
             "vibeshift": "project_vibeshift.html",
             "safety-locator": "project_safety_locator.html",
-            "task-manager": "project_task_manager.html",
             "portfolio": "project_portfolio.html",
-            "operations": "project_operations.html",
             "sql-assistant": "project_sql.html",
             "northline": "project_northline.html",
             "lecture-to-learning": "project_group.html",

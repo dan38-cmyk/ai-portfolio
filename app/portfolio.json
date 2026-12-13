@@ -373,7 +373,7 @@
     ],
     "IS 265": [
       "NVIDIA social media analysis",
-      "I examined how NVIDIA uses its website and social channels to share product news and explain new technology.",
+      "I examined how NVIDIA uses its website and social channels to share product news and explain new technology. In a separate case study, I explained how switching from paper orders to Fishbowl helped my team check inventory and confirm shipments.",
       ""
     ],
     "IS 373": [
@@ -392,8 +392,8 @@
       "/projects/safety-locator"
     ],
     "IT 420": [
-      "Packet Tracer labs",
-      "I explored TCP and UDP traffic, configured routers and practiced troubleshooting enterprise networks.",
+      "Packet Tracer and Wireshark",
+      "I configured routers in Packet Tracer and analyzed captured SMTP traffic in Wireshark. I examined how the time between a request and its response can help pinpoint network delays.",
       ""
     ],
     "IT 202": [
@@ -402,8 +402,8 @@
       ""
     ],
     "IT 201": [
-      "Roll a Ball",
-      "I built a Unity mini-game where the player steers a ball to collect objects.",
+      "Together Forever and Roll a Ball",
+      "For Together Forever, I used Unity and C# to make a companion follow the player after a conversation and to track food and water supplies. I also built Roll a Ball, a collection game.",
       ""
     ],
     "IT 310": [
@@ -414,6 +414,21 @@
     "IS 350": [
       "Internet voting debate",
       "Our group examined the tradeoffs of letting voters cast ballots online from anywhere.",
+      ""
+    ],
+    "IT 220": [
+      "Wireless design for four offices",
+      "I worked across multiple sites on a team design for a headquarters and three branches. We planned access point placement around walls and warehouse racks and used multiple access points so users could roam in larger spaces.",
+      ""
+    ],
+    "IS 247": [
+      "Restaurant allergy research",
+      "I explored how restaurant staff answer ingredient questions. An interview highlighted a design tradeoff: diners could use menu filters to narrow their choices and still ask staff about specific ingredients.",
+      ""
+    ],
+    "PHIL 334": [
+      "Ownership and access in emerging technology",
+      "I examined who should own discoveries based on molecules found in nature and who should get access to them first.",
       ""
     ]
   }

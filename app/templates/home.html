@@ -43,7 +43,7 @@
 <section id="skills" class="portfolio-card" aria-labelledby="skills-title"><span class="card-number">Technical skills</span><h2 id="skills-title">Skills &amp; experience</h2><p class="skills-intro">I use what I learned managing operations to decide what to test, from service failures to incorrect inventory records.</p><div class="skills-grid">
 <article class="skill-item"><p class="skill-label">AI APPLICATIONS</p><h3>Retrieval &amp; grounded answers</h3><p>AI-assisted projects using semantic embeddings, retrieval-augmented generation (RAG), the Groq API and source evidence.</p><a href="/projects/northline">Explore the company assistant <span aria-hidden="true">&rarr;</span></a></article>
 <article class="skill-item"><p class="skill-label">SOFTWARE &amp; DATA</p><h3>Web apps &amp; integration</h3><p>I worked with Python, FastAPI, React, JavaScript, Node.js, SQL and SQLite. I tested API permissions and built tools to manage RabbitMQ queues.</p><a href="/projects/portfolio">Explore the portfolio project <span aria-hidden="true">&rarr;</span></a></article>
-<article class="skill-item"><p class="skill-label">QUALITY &amp; DELIVERY</p><h3>Testing &amp; problem-solving</h3><p>I used Docker Compose and GitHub Actions for a full-stack app, tested service recovery on Ubuntu and checked a hosted SQL assistant after a restart.</p></article>
+<article class="skill-item"><p class="skill-label">QUALITY &amp; DELIVERY</p><h3>Testing &amp; problem-solving</h3><p>I tested how VibeShift handled an Ubuntu server outage and checked that the SQL Learning Assistant could still retrieve course material after a restart.</p></article>
 <article class="skill-item"><p class="skill-label">OPERATIONS &amp; PEOPLE</p><h3>Leadership &amp; process improvement</h3><p>I trained staff on Fishbowl, built Excel dashboards and coordinated teams across shifts.</p></article>
 </div><p class="skills-footnote">Additional foundations: Java, C++, networks and systems administration coursework. Communication: English and Dari.</p></section>
 <section id="projects" class="portfolio-card" aria-labelledby="projects-title">
@@ -72,7 +72,7 @@
 {% if course.code == 'IS 373' %}<br>Individual project · <a href="/projects/northline">Northline Supply inventory assistant →</a>{% endif %}
 {% endif %}</span></li>
 {% endmacro %}
-<details class="course-group"><summary>Projects from 10 NJIT courses</summary>
+<details class="course-group"><summary>Projects from {{ portfolio.course_projects|length }} NJIT courses</summary>
 <ul class="course-list">{% for code, project in portfolio.course_projects.items() %}
 <li><strong>{{ code }}</strong><span><b>{{ project[0] }}</b> · {{ project[1] }}
 {% if project[2] %}<a href="{{ project[2] }}">View {{ project[0] }} →</a>{% endif %}
