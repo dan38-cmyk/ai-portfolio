@@ -1,0 +1,3 @@
+<div id="skill-filter"><label for="skill-search">Find a skill in my work</label><input type="search" id="skill-search" placeholder="Search by technology, skill or project" maxlength="64" autocomplete="off">
+<div class="chips">{% for word in ['Python','AI','CI/CD','Leadership','Linux','SQL','User feedback'] %}<button type="button" data-skill="{{ word }}">{{ word }}</button>{% endfor %}<button type="button" data-skill="">Clear</button></div>
+<div id="skills-found" class="match-list" aria-live="polite"></div></div>

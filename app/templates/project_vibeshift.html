@@ -4,6 +4,7 @@
 <p class="eyebrow">Distributed systems · Five-person team</p><h1>VibeShift</h1>
 <p class="lede">What happens to a playlist app when one machine loses its database and message broker? Our team tested whether users could still register and log in.</p>
 <h2>My role</h2><p>I led clustering and recovery for VibeShift. I built a round-robin gateway in Node.js, a Python service that checked five Ubuntu virtual machines every 10 seconds, cluster audits and tools to migrate RabbitMQ queues.</p>
+<div class="actions"><a href="/lab/architecture#vibeshift">Explore architecture →</a><a href="/lab/recovery">Simulate a failure →</a></div>
 {% from "flow.html" import flow %}
 {{ flow([
   ('Route', 'Node.js gateway', 'A round-robin gateway distributes incoming requests across instances.'),

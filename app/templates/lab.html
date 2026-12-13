@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}{{ pages[page] }} · Engineering lab · Daniel Nizami{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="/static/lab.css?v=1">
+<div class="lab">
+<nav class="lab-nav" aria-label="Engineering lab">
+{% for slug, title in pages.items() %}<a href="/lab/{{ slug }}"{% if slug==page %} aria-current="page"{% endif %}>{{ title }}</a>{% endfor %}
+</nav>
+{% if page not in ('activity','evaluation') %}<noscript>Enable JavaScript to run this interactive demo locally.</noscript>{% endif %}
+{% include "lab_" ~ page ~ ".html" %}
+</div>
+{% if page not in ('activity','evaluation') %}<script type="module" src="/static/{{ page }}.js?v=1"></script>{% endif %}
+{% endblock %}

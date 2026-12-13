@@ -1,0 +1,12 @@
+<header class="lab-head"><p class="eyebrow">Portfolio assistant · December 13, 2026</p><h1>Can you trust the answer?</h1><p>An AI-assisted review compared four live responses with their source passages. One answer gave me too much credit for a team project.</p></header>
+<div class="metrics"><div><span>Supported answers</span><strong>2 / 3</strong></div><div><span>Correct first source</span><strong>3 / 3</strong></div><div><span>Withheld on no evidence</span><strong>1 / 1</strong></div><div><span>Median round trip</span><strong>448 ms</strong></div></div>
+<section class="tile"><h2>Inspect the test cases</h2><p>Open a question to compare the recorded response with its evidence. Formatting and citation labels are simplified.</p>
+{% for result in results %}
+<details class="test-row" {% if loop.index==3 %}open{% endif %}><summary><span class="flag {{ 'Order' if loop.index==3 else 'Covered' }}">{{ result.verdict }}</span> {{ result.question }}</summary>
+<p class="note">Response time · {{ result.ms }} ms</p><blockquote>{{ result.reply }}</blockquote><p>{{ result.reason }}</p>
+{% if result.source %}<a href="{{ result.source }}">Check the public evidence →</a>{% endif %}</details>
+{% endfor %}</section>
+<section class="tile"><h2>Why the distinction matters</h2><p>Every generated response cited a retrieved passage, but one changed “worked on” to “built.” I tightened the assistant’s instructions to preserve individual and team roles. The scores above describe the original run.</p>
+<p>Three questions had known source passages. A fourth asked about an unsupported claim. For the first three, the first retrieved passage was relevant in every case. Two answers fully matched the evidence. For the fourth, the application withheld a response without a supporting citation.</p>
+<p>Timing includes network travel and the application’s response. This small sample cannot establish overall accuracy. The public API omits token counts, so this report does not estimate them.</p>
+<a href="/#assistant">Ask the current assistant →</a></section>

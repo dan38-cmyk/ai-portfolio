@@ -1,0 +1,6 @@
+<div class="chips" aria-label="Timeline filters"><button data-career="" aria-pressed="true">All milestones</button><button data-career="work" aria-pressed="false">Work</button><button data-career="study" aria-pressed="false">Education</button></div>
+<div class="journey">
+<details data-group="study"><summary><small>2025 – 2026 · NJIT</small>B.S. in Information Technology · In progress</summary><p>Systems integration, user research, database design and network administration. <a href="#courses">Explore coursework</a></p></details>
+<details data-group="study"><summary><small>Dec 2024 · Bergen Community College</small>Associate degree in Computer Science</summary><p>Coursework in Java, data structures and algorithms. <a href="#courses">See coursework</a></p></details>
+{% for job in portfolio.experience %}<details data-group="work" class="experience-entry" {% if loop.index<=2 %}open{% endif %}><summary><small>{{ job.dates }} · {{ job.company }}</small>{{ job.role }}</summary><p class="job-company">{{ job.location }}</p><ul>{% for highlight in job.highlights %}<li>{{ highlight }}</li>{% endfor %}</ul></details>{% endfor %}
+</div>

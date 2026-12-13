@@ -1,0 +1,9 @@
+<header class="lab-head"><p class="eyebrow">Recruiting · Private by design</p><h1>Match a role to my work</h1><p>Find the projects and work examples behind a job description. Text stays in this tab and clears when you leave.</p></header>
+<section class="tile">
+<label for="description">Public job description</label>
+<textarea id="description" rows="6" maxlength="12000" placeholder="Paste responsibilities or required skills here…" spellcheck="false" autocomplete="off"></textarea>
+<div class="toolbar"><button id="compare">Find evidence</button><button class="subtle" id="sample">Try a sample role</button><button id="erase" class="subtle">Clear</button></div>
+<p class="note">Use a public posting. Leave out names and private hiring information. The matcher uses only my published work and does not access my resume.</p>
+</section>
+<p id="match-count" role="status"></p><div id="matched" class="match-list"></div>
+<details class="tile"><summary>How matching works</summary><p>A local text model ranks public examples by TF-IDF cosine similarity. Skill names and synonyms help identify relevant passages. The matcher calls out selected requirements without evidence. It can miss unfamiliar terms and cannot assess seniority, eligibility or hiring suitability.</p></details>

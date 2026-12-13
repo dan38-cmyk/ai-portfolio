@@ -1,0 +1,34 @@
+[
+  {
+    "question": "How many virtual machines did VibeShift check and how often?",
+    "reply": "VibeShift’s Python service monitored five Ubuntu virtual machines, performing a check every 10 seconds",
+    "ms": 691,
+    "source": "/projects/vibeshift",
+    "reason": "Both passages describe five Ubuntu virtual machines checked every ten seconds.",
+    "verdict": "Supported"
+  },
+  {
+    "question": "What changed after Safety Locator user feedback?",
+    "reply": "After receiving Safety Locator user feedback, the team shortened the default check‑in timer from 60 minutes to 10 minutes.",
+    "ms": 219,
+    "source": "/projects/safety-locator",
+    "reason": "The team shortened the timer from 60 minutes to 10 after peer feedback.",
+    "verdict": "Supported"
+  },
+  {
+    "question": "What did Daniel build in IT 202 Cars To Go?",
+    "reply": "Daniel built a PHP and MySQL car‑rental application for the Cars To Go project, implementing representative login and customer record functionality.",
+    "ms": 435,
+    "source": "/#courses",
+    "reason": "My coursework says I worked on the application, including representative login and customer records. It does not establish that I built the entire application.",
+    "verdict": "Overstated"
+  },
+  {
+    "question": "How many satellites did Daniel launch using VibeShift?",
+    "reply": "No generated answer was displayed.",
+    "ms": 461,
+    "source": "",
+    "reason": "The application returned insufficient evidence. The public portfolio contains no satellite launch claim.",
+    "verdict": "Withheld"
+  }
+]

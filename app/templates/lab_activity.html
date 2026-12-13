@@ -1,0 +1,12 @@
+{% set base = 'https://github.com/dan38-cmyk/ai-portfolio' %}
+<header class="lab-head"><p class="eyebrow">GitHub · dan38-cmyk / ai-portfolio</p><h1>Engineering activity</h1>
+<p>Public commits, automated checks and languages for the code behind this site.</p></header>
+{% if repo %}
+<p class="note">{{ "Last available snapshot" if repo.stale else "Updated" }} {{ repo.updated }} · Refreshed about every 30 minutes.</p>
+<div class="canvas-pair">
+<section class="tile"><h2>Recent commits</h2>{% for row in repo.commits %}<a class="commit" href="{{ base }}/commit/{{ row.sha }}"><strong>{{ row.title }}</strong><span>{{ row.date }} · {{ row.sha[:7] }}</span></a>{% endfor %}</section>
+<div><section class="tile"><h2>Latest checks</h2>
+{% for row in repo.checks %}<a class="commit" href="{{ base }}/actions/runs/{{ row.id }}"><strong>{{ row.name }}</strong><span>{{ row.date }} · {{ row.status|replace('_',' ') }}</span></a>{% endfor %}</section>
+<section class="tile"><h2>Languages</h2>{% for name,ratio in repo.languages %}<p class="language"><span>{{ name }}</span><progress value="{{ ratio }}" max="100" aria-label="{{ name }}"></progress>{{ ratio }}%</p>{% endfor %}</section></div></div>
+{% else %}<p class="tile">Waiting for a public GitHub snapshot. Use the links below for current activity.</p>{% endif %}
+<div class="actions"><a href="{{ base }}/commits/main/">Browse commits ↗</a><a href="{{ base }}/actions">Open GitHub Actions ↗</a><a href="/status">See deployment history →</a></div>

@@ -1,0 +1,10 @@
+<header class="lab-head"><p class="eyebrow">VibeShift · Isolated simulation</p><h1>When a node goes down</h1><p>Take a node offline and watch what happens to requests before the next health check. Change the restart time to compare outcomes.</p></header>
+<div class="toolbar"><label>Restart delay <select id="delay"><option value="4">4 seconds</option><option value="12">12 seconds</option><option value="25">25 seconds</option></select></label><button id="fail">Fail a node</button><button id="play" class="subtle">Run</button><button id="step" class="subtle">Step 1s</button><button id="clear" class="subtle">Reset</button></div>
+<div class="metrics" id="stats"></div>
+<div class="tile topology">
+<div class="router">Round-robin gateway · 10 requests per second</div>
+<div id="pool"></div><p id="status-line" role="status"></p>
+</div>
+<div class="canvas-pair">
+<section class="tile"><h2>Event history</h2><ol class="events" id="events"></ol></section>
+<section class="tile"><h2>What this models</h2><p>Click a healthy node to fail it. Until the next 10-second check, requests routed there fail. The check removes it from rotation and starts a simulated restart. When the delay expires, the node rejoins.</p><p>The simulated pool uses five interchangeable workers. The real VibeShift test verified login and registration during a partial outage. We did not measure these timings in production.</p><a href="/projects/vibeshift">See the team’s outage test →</a></section></div>

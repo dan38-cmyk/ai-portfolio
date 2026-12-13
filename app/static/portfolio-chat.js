@@ -46,10 +46,10 @@ function renderEvidence(chunks, generated) {
   summary.textContent = generated ? 'View portfolio sources' : 'View retrieved portfolio passages'; details.append(summary);
   for (const chunk of chunks) { const item = document.createElement('li'); item.id = 'source-' + chunk.id; item.textContent = chunk.text;
     item.tabIndex = -1;
-    if (/^\/(?:#[a-z]+|projects(?:\/[a-z-]+)?)?$/.test(chunk.source_url)) {
+    if (/^\/(?:#[a-z]+|(?:projects|lab)(?:\/[a-z-]+)?)?$/.test(chunk.source_url)) {
       const link = document.createElement('a');
       link.href = chunk.source_url;
-      link.textContent = chunk.source_url.startsWith('/projects/') ? 'Read case study →' : 'View section →';
+      link.textContent = chunk.source_url.startsWith('/projects/') ? 'Read case study →' : chunk.source_url.startsWith('/lab/') ? 'Open demo →' : 'View section →';
       item.append(' ', link);
     }
     list.append(item);

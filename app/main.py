@@ -11,10 +11,11 @@ from fastapi.responses import JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from starlette.concurrency import run_in_threadpool
+from starlette.middleware.gzip import GZipMiddleware
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from app import branding, database, security, portfolio_bot
-from app.features import accounts, roles, availability
+from app.features import accounts, roles, availability, lab
 from app.settings import Settings
 from studio_tools.live import revision as current_revision
 
@@ -67,14 +68,20 @@ def create_app(settings=None):
         settings.mode == "development" and os.getenv("STUDIO_LIVE_RELOAD", "1") == "1"
     )
     application.include_router(accounts.router)
-    application.include_router(roles.router)
-    application.include_router(availability.router)
+    for router in (roles.router, availability.router, lab.router):
+        application.include_router(router)
     application.state.feature_flags = lambda: {
         "accounts": any(route.path == "/api/me" for route in accounts.router.routes),
         "roles": any(route.path == "/api/admin" for route in roles.router.routes),
     }
     application.mount(
-        "/static", StaticFiles(directory=APP_ROOT / "static"), name="static"
+        "/static",
+        GZipMiddleware(
+            StaticFiles(directory=APP_ROOT / "static"),
+            minimum_size=1000,
+            compresslevel=4,
+        ),
+        name="static",
     )
 
     @application.exception_handler(RequestValidationError)
@@ -98,7 +105,9 @@ def create_app(settings=None):
         else:
             response = await call_next(request)
         _browser_headers(response, request)
-        if not request.url.path.startswith("/static/"):
+        if request.url.path.startswith("/static/") and response.status_code == 200:
+            response.headers["Cache-Control"] = "public, max-age=3600"
+        else:
             response.headers["Cache-Control"] = "no-store"
         if settings.mode == "production":
             response.headers["Strict-Transport-Security"] = "max-age=31536000"

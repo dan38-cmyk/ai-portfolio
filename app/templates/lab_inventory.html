@@ -1,0 +1,23 @@
+<header class="lab-head"><p class="eyebrow">Operations lab · Fictional warehouse</p>
+<h1>Inventory outlook</h1>
+<p>Which items need a purchase order today? Adjust demand and delivery times to see where shortages appear.</p></header>
+<div class="toolbar">
+<label>Demand scenario <select id="scenario"><option value="1">Baseline</option><option value="1.35">Promotion · +35%</option><option value="0.8">Quiet week · −20%</option></select></label>
+<label>Supplier lead time <select id="lead">{% for d in [2,4,7,10] %}<option value="{{ d }}" {% if d==4 %}selected{% endif %}>{{ d }} days</option>{% endfor %}</select></label>
+<button id="advance">Simulate a day</button><button class="subtle" id="reset">Reset</button><span id="day" aria-live="polite"></span>
+</div>
+<div class="metrics" id="totals"></div>
+<div class="canvas-pair">
+<section class="tile"><div class="headline"><h2 id="chart-title">Daily demand</h2><label class="sr" for="item">Chart product</label><select id="item"></select></div>
+<svg id="chart" viewBox="0 0 580 254" role="img" aria-labelledby="chart-title" aria-describedby="analysis"></svg>
+<div class="key"><span>● Observed units</span><span class="teal">┄ Forecast</span></div>
+<p id="analysis"></p><details><summary>Daily values</summary><p id="values"></p></details></section>
+<section class="tile ask-box"><p class="eyebrow">Local AI · Demand planning</p><h2>Ask about inventory</h2>
+<form id="query"><label for="prompt">Stock, trends or unusual orders</label><textarea rows="2" id="prompt" maxlength="180" autocomplete="off" required>Which products could run out next week?</textarea><button>Ask</button></form>
+<div class="chips" id="examples"><button>Reorder quantities</button><button>Spot anomalies</button><button>Fastest growth</button></div>
+<p class="result" id="insight" role="status"></p></section></div>
+<section class="tile"><h2>Replenishment plan</h2><p>Reorder quantities cover supplier lead time plus seven days of demand and two days of buffer stock. Select a product to inspect its forecast.</p>
+<div class="scroll" role="region" aria-label="Inventory by product" tabindex="0"><table><thead><tr><th>Product</th><th>On hand</th><th>Next 7 days</th><th>Full days left</th><th>Order units</th><th>Priority</th></tr></thead><tbody id="products"></tbody></table></div></section>
+<details class="tile"><summary>How the model works</summary>
+<p>This example draws on Daniel’s inventory experience. Codex implemented the browser demo with fictional data. A least-squares regression fits a trend to the last 14 days of simulated unit demand for each product. The scenario multiplier applies to future demand. A day is flagged when its residual exceeds 2.5 standard deviations. Anomalies remain in the fit so you can see their effect.</p>
+<p>The question box uses a small local naïve Bayes classifier trained on example phrases. It selects a calculation and explains its result. The day control advances a deterministic simulation with no inbound deliveries. No orders are sent. Reset or reload to start over.</p></details>
