@@ -1,6 +1,7 @@
 """Foundation checks pass without claiming that student features are finished."""
 
 import json
+import re
 
 import pytest
 
@@ -12,8 +13,11 @@ def test_home_and_health_are_real_routes(client):
     page = client.get("/")
     assert page.status_code == 200
     assert '<html lang="en">' in page.text
-    assert 'href="/static/site.css"' in page.text
-    assert client.get("/static/site.css").status_code == 200
+    stylesheet = re.search(r'href="(/static/site\.css(?:\?v=\d+)?)"', page.text)
+    assert stylesheet, "Homepage must link to the local portfolio stylesheet"
+    css = client.get(stylesheet[1])
+    assert css.status_code == 200
+    assert css.headers["content-type"].startswith("text/css")
     assert client.get("/static/logo.svg").status_code == 200
     assert client.get("/docs").status_code == 200
     assert "cdn.jsdelivr" not in client.get("/docs").text
