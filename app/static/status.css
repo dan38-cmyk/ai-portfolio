@@ -1,0 +1,12 @@
+.service-report{margin:3rem auto 4rem}.service-report h1{font-size:clamp(2.3rem,6vw,4rem)}
+.service-report h2{max-width:none;font-size:1.45rem;letter-spacing:-.03em;margin:2rem 0 1rem}
+.current,.readings{display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap}
+.current{background:#182e48;color:white;padding:1rem 1.25rem;border-radius:.7rem;font-size:.95rem}
+.readings{margin-top:1rem}.readings article{flex:1 1 225px;padding:1.25rem;background:white;border:1px solid #d5dfea;border-radius:.7rem;font-size:.9rem}
+.readings h2{margin:0 0 .7rem;font-size:1.2rem}.readings strong{display:block;font-size:2.1rem;letter-spacing:-.03em;margin-top:.65rem}
+.signal{font-weight:650}.signal:before{content:'● ';font-size:.8rem}.ok{color:#086343}.check{color:#9d2010}
+.service-report table{border-collapse:collapse;width:100%;text-align:left;font-size:.95rem}
+.service-report th,.service-report td{border-bottom:1px solid #ced9e4;padding:.55rem .3rem}
+.service-report tbody th{font-weight:450}.service-report p:not(.eyebrow){font-size:.9rem;color:#415778}
+.service-report .actions{margin-top:2rem;gap:1.6rem}
+@media(max-width:580px){.service-report table{font-size:.77rem;table-layout:fixed}.service-report th:first-child{width:34%}.service-report th,.service-report td{padding:.5rem .12rem;overflow-wrap:anywhere}.current{gap:.3rem}}

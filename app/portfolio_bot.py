@@ -90,6 +90,10 @@ def import_source():
         )
         for group, courses in data["courses"].items()
     ]
+    passages.extend(
+        (url or "/#courses", f"{code} ({code.replace(' ', '')}) · {title}. {summary}")
+        for code, (title, summary, url) in data.get("course_projects", {}).items()
+    )
     for term in data.get("course_terms", []):
         classes = term["courses"]
         passages.append(
@@ -118,6 +122,7 @@ def import_source():
         "project_sql.html": "/projects/sql-assistant",
         "project_northline.html": "/projects/northline",
         "project_group.html": "/projects/lecture-to-learning",
+        "project_operations.html": "/projects/operations",
         "project_vibeshift.html": "/projects/vibeshift",
         "project_safety_locator.html": "/projects/safety-locator",
         "project_task_manager.html": "/projects/task-manager",

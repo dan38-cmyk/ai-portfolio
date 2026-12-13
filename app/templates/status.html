@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Service status · Daniel Nizami{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="/static/status.css">
+<section class="service-report">
+  <p class="eyebrow">Portfolio operations</p>
+  <h1>Service status</h1>
+  <div class="current"><strong>{{ state }}</strong>{% if services %}<span>Last checked {{ latest }}</span>{% endif %}</div>
+  {% if services %}
+  <div class="readings">
+    {% for service in services %}
+    <article><h2>{{ service.name }}</h2>
+      <span class="signal {{ 'ok' if service.label == 'Available' else 'check' }}">{{ service.label }}</span>
+      <strong>{{ service.rate }}</strong><span>{{ service.passed }} of {{ total }} checks passed</span>
+      <p>Last response &nbsp; {{ (service.ms|string ~ ' ms') if service.ms is not none else 'Unavailable' }}</p>
+    </article>
+    {% endfor %}
+  </div>
+  <h2>Recent response times</h2>
+  <table><thead><tr><th>Checked (UTC)</th><th>Portfolio</th><th>API</th><th>Northline</th></tr></thead>
+  <tbody>{% for at, readings in history %}<tr><th scope="row">{{ at[:-4] }}</th>{% for ms in readings %}<td>{{ (ms|string ~ ' ms') if ms is not none else 'Failed' }}</td>{% endfor %}</tr>{% endfor %}</tbody></table>
+  <p>Results cover recorded checks since {{ first }}, up to 30 days. Missing checks are excluded. The server samples its own public pages every five minutes. The API check does not call the AI model.</p>
+  {% endif %}
+  <h2>Deployment history</h2>
+  <ul><li>December 2026 · Added service reporting and coursework search.</li><li>December 2026 · Restricted account registration and added assistant request limits.</li><li>December 2026 · Published engineering case studies and recruiter questions.</li></ul>
+  <div class="actions"><a href="/projects/operations">Read the case study →</a><a href="https://github.com/dan38-cmyk/ai-portfolio/actions/workflows/availability.yml">Independent checks on GitHub ↗</a></div>
+</section>
+{% endblock %}

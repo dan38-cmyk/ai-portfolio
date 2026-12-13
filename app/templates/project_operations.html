@@ -1,0 +1,24 @@
+{% extends "project_base.html" %}
+{% block title %}Running a public AI portfolio · Daniel Nizami{% endblock %}
+{% block article %}
+<p class="eyebrow">Production engineering · DigitalOcean</p>
+<h1>Running a public AI portfolio</h1>
+<p class="lede">A recruiter should be able to inspect my work even if the AI provider is unavailable. I also wanted to keep my resume and account data out of public search.</p>
+<div class="article-links"><a class="button" href="/status">View service status</a><a href="https://github.com/dan38-cmyk/ai-portfolio/actions/workflows/availability.yml">External uptime checks</a></div>
+<h2>Separating public answers from private data</h2>
+<p>The assistant searches a set of public project descriptions, coursework and professional experience. Account tables stay outside that index. Common contact questions return a LinkedIn referral locally. The full resume stays offline.</p>
+<h2>Keeping the site useful during failures</h2>
+<p>Each case study is a server-rendered page. If the model reaches its daily allowance, visitors can still inspect matching passages and open the original articles. Public checks exercise the site without consuming model requests.</p>
+{% from "flow.html" import flow %}
+{{ flow([
+  ('Check', 'Code and packages', 'Automated tests exercise the application and browser journeys. A separate audit checks pinned dependencies.'),
+  ('Deploy', 'Release backup', 'Before updating the application, the release script saves the files that will change.'),
+  ('Verify', 'Public pages', 'The release checks confirm that public pages render after the service restarts.'),
+  ('Recover', 'Rollback', 'If the release checks fail, the deployment script restores the saved application files.')
+], 'How a release works') }}
+<h2>A dependency check that caught an issue</h2>
+<p>The first dependency audit flagged a pinned OpenTelemetry package. After the package pin was updated, the audit passed. I checked the installed version separately on the Droplet.</p>
+<p><a href="https://github.com/dan38-cmyk/ai-portfolio/actions/runs/49076237832">Initial audit</a> · <a href="https://github.com/dan38-cmyk/ai-portfolio/actions/runs/49076336324">Follow-up audit</a></p>
+<h2>My role</h2>
+<p>I chose how to handle resume requests, ran the server updates in the DigitalOcean console and checked the reported results. I used Codex to develop the deployment and backup scripts, implement the site changes and run automated checks.</p>
+{% endblock %}

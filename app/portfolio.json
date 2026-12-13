@@ -364,5 +364,57 @@
       ]
     }
   ],
-  "expected_graduation": "December 2026 (as stated in the IS 117 portfolio)"
+  "expected_graduation": "December 2026 (as stated in the IS 117 portfolio)",
+  "course_projects": {
+    "IS 117": [
+      "Portfolio wireframes",
+      "I mapped out how a recruiter could move from a course to an example of my work.",
+      ""
+    ],
+    "IS 265": [
+      "NVIDIA social media analysis",
+      "I examined how NVIDIA uses its website and social channels to share product news and explain new technology.",
+      ""
+    ],
+    "IS 373": [
+      "Lecture to Learning",
+      "I proposed source filters and a review process for our team’s learning library.",
+      "/projects/lecture-to-learning"
+    ],
+    "IT 490": [
+      "VibeShift",
+      "Our team tested registration and login with two services offline on the same machine.",
+      "/projects/vibeshift"
+    ],
+    "IT 491": [
+      "Safety Locator",
+      "User feedback led our team to shorten the check-in timer from 60 minutes to 10.",
+      "/projects/safety-locator"
+    ],
+    "IT 420": [
+      "Packet Tracer labs",
+      "I explored TCP and UDP traffic, configured routers and practiced troubleshooting enterprise networks.",
+      ""
+    ],
+    "IT 202": [
+      "Cars To Go",
+      "I worked on a PHP and MySQL car rental application, including representative login and customer records.",
+      ""
+    ],
+    "IT 201": [
+      "Roll a Ball",
+      "I built a Unity mini-game where the player steers a ball to collect objects.",
+      ""
+    ],
+    "IT 310": [
+      "3Designtional",
+      "Our team designed an online marketplace for 3D printing files and custom designs.",
+      ""
+    ],
+    "IS 350": [
+      "Internet voting debate",
+      "Our group examined the tradeoffs of letting voters cast ballots online from anywhere.",
+      ""
+    ]
+  }
 }

@@ -25,6 +25,6 @@
     </nav>
   </header>
   <main id="main" class="wrap" tabindex="-1">{% block content %}{% endblock %}</main>
-  <footer class="site-footer wrap"><span>{{ brand.name }}</span><a href="{{ linkedin }}">Request resume on LinkedIn ↗</a>{% if features.accounts and not current_user %}<a href="/login">Log in</a>{% endif %}</footer>
+  <footer class="site-footer wrap"><span>{{ brand.name }}</span><a href="/status">Service status</a><a href="{{ linkedin }}">Request resume on LinkedIn ↗</a>{% if features.accounts and not current_user %}<a href="/login">Log in</a>{% endif %}</footer>
 </body>
 </html>
